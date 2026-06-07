@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Disturbing Cinema Repository</title>
+  <style>
+    :root {
+      --ink: #f2eee8;
+      --muted: #b9b0a6;
+      --paper: #151412;
+      --panel: #201e1a;
+      --panel-2: #29251f;
+      --line: #51483e;
+      --blood: #9d2f35;
+      --amber: #d6a84f;
+      --moss: #6f8b6b;
+      --steel: #87a0ad;
+      --violet: #8b7a9f;
+      --shadow: rgba(0, 0, 0, .35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    a { color: inherit; }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(180deg, rgba(21, 20, 18, .08) 0%, rgba(21, 20, 18, .58) 52%, #151412 96%),
+        url("assets/hero-disturbing-cinema.png") center / cover no-repeat;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 88px 0 42px;
+    }
+
+    .eyebrow {
+      color: var(--amber);
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    h1 {
+      max-width: 980px;
+      margin: 14px 0 18px;
+      font-size: clamp(3.2rem, 9vw, 8.5rem);
+      line-height: .86;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .lede {
+      max-width: 760px;
+      color: #ddd4ca;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      line-height: 1.6;
+      margin: 0 0 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 12px;
+      max-width: 780px;
+    }
+
+    .stat {
+      padding: 14px 16px;
+      background: rgba(32, 30, 26, .78);
+      border: 1px solid rgba(242, 238, 232, .18);
+      border-radius: 8px;
+      backdrop-filter: blur(12px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 70px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 0;
+      background: rgba(21, 20, 18, .9);
+      border-bottom: 1px solid rgba(81, 72, 62, .65);
+      backdrop-filter: blur(14px);
+    }
+
+    .search {
+      min-height: 46px;
+      width: 100%;
+      color: var(--ink);
+      background: #25221d;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 15px;
+      font: inherit;
+      outline: none;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    button {
+      min-height: 40px;
+      color: var(--ink);
+      background: #26231f;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 12px;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button.active {
+      color: #14120f;
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin: 34px 0 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.55rem, 3vw, 2.45rem);
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .directors {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .director {
+      min-height: 210px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(157, 47, 53, .22), transparent 42%),
+        var(--panel);
+      box-shadow: 0 18px 45px var(--shadow);
+    }
+
+    .director:nth-child(2) {
+      background:
+        linear-gradient(135deg, rgba(214, 168, 79, .22), transparent 42%),
+        var(--panel);
+    }
+
+    .director:nth-child(3) {
+      background:
+        linear-gradient(135deg, rgba(135, 160, 173, .22), transparent 42%),
+        var(--panel);
+    }
+
+    .director h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+    }
+
+    .director p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: grid;
+      min-height: 270px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(160deg, rgba(242, 238, 232, .07), rgba(242, 238, 232, 0) 34%),
+        var(--panel);
+      box-shadow: 0 14px 34px var(--shadow);
+    }
+
+    .card[data-dna*="Lanthimos"] { border-top: 4px solid var(--moss); }
+    .card[data-dna*="Aster"] { border-top: 4px solid var(--amber); }
+    .card[data-dna*="Lynch"] { border-top: 4px solid var(--steel); }
+
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .card h3 {
+      margin: 10px 0 8px;
+      font-size: 1.28rem;
+      line-height: 1.18;
+    }
+
+    .card p {
+      margin: 0;
+      color: #d8d0c6;
+      line-height: 1.48;
+    }
+
+    .subtitles {
+      align-self: end;
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.45;
+      border-top: 1px solid rgba(81, 72, 62, .7);
+      padding-top: 12px;
+      margin-top: 10px;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .links a {
+      min-height: 36px;
+      display: grid;
+      place-items: center;
+      color: #151412;
+      background: #d9c9ae;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: .76rem;
+      font-weight: 900;
+    }
+
+    .links a:nth-child(2) { background: #bfc9b8; }
+    .links a:nth-child(3) { background: #c7c0d3; }
+    .links a:nth-child(4) { background: #d7b1ad; }
+
+    .empty {
+      display: none;
+      padding: 42px;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    footer {
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding: 22px 0 0;
+      margin-top: 44px;
+      line-height: 1.55;
+      font-size: .92rem;
+    }
+
+    @media (max-width: 980px) {
+      .grid, .directors { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, minmax(130px, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .hero { min-height: 86vh; }
+      .toolbar { grid-template-columns: 1fr; }
+      .chips { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+      .grid, .directors { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 8px; }
+      .links { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">A curated archive of films that leave residue</div>
+      <h1>The Disturbing Cinema Repository</h1>
+      <p class="lede">Depressing, hostile, surreal, grief-struck, and morally diseased films across languages. Built around the DNA of Yorgos Lanthimos, Ari Aster, and David Lynch, with subtitles, trailers, and external metadata links.</p>
+      <div class="stats">
+        <div class="stat"><strong id="filmCount">0</strong><span>films</span></div>
+        <div class="stat"><strong id="languageCount">0</strong><span>languages</span></div>
+        <div class="stat"><strong>3</strong><span>director anchors</span></div>
+        <div class="stat"><strong>4</strong><span>metadata exits</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Search title, director, language, country, or mood">
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <h2>Director DNA</h2>
+        <p>The list is mapped by mood logic: Lanthimos for social systems that turn people into specimens, Aster for grief as ritual machinery, Lynch for identity decay and nightmare Americana.</p>
+      </div>
+      <div class="directors">
+        <article class="director">
+          <h3>Yorgos Lanthimos</h3>
+          <p>Deadpan cruelty, institutional absurdity, coerced intimacy, families and societies behaving like laboratories.</p>
+        </article>
+        <article class="director">
+          <h3>Ari Aster</h3>
+          <p>Bereavement made ceremonial, inherited trauma, bodies and communities as engines of dread.</p>
+        </article>
+        <article class="director">
+          <h3>David Lynch</h3>
+          <p>Dream fracture, corrupted innocence, doubles, dread hiding under ordinary rooms, roads, stages, and smiles.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Repository</h2>
+        <p id="resultCount"></p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty">No films match this filter. Try another mood, language, or director.</div>
+    </section>
+
+    <footer>
+      Metadata links resolve to IMDb, Letterboxd, Rotten Tomatoes, and YouTube trailer search pages. Subtitle notes favor English-subtitled festival, disc, rental, or major streaming editions; availability can vary by country and current licensing.
+    </footer>
+  </main>
+
+  <script>
+    const films = [
+      {t:"Dogtooth", y:2009, d:"Yorgos Lanthimos", lang:"Greek", c:"Greece", imdb:"tt1379182", lb:"dogtooth", rt:"m/dogtooth", dna:"Lanthimos", sev:5, tags:["domestic prison","deadpan cruelty","family system"], sub:"Greek audio; widely released with English subtitles.", note:"The cleanest Lanthimos specimen: a family as a sealed behavioral experiment."},
+      {t:"Alps", y:2011, d:"Yorgos Lanthimos", lang:"Greek", c:"Greece", imdb:"tt1859446", lb:"alps", rt:"m/alps", dna:"Lanthimos", sev:4, tags:["role-play","grief economy","identity erosion"], sub:"Greek audio; English-subtitled international releases.", note:"Grief becomes a service industry, and human replacement becomes obscene."},
+      {t:"The Killing of a Sacred Deer", y:2017, d:"Yorgos Lanthimos", lang:"English", c:"Ireland / UK / US", imdb:"tt5715874", lb:"the-killing-of-a-sacred-deer", rt:"m/the_killing_of_a_sacred_deer", dna:"Lanthimos", sev:5, tags:["moral curse","clinical dread","family punishment"], sub:"English audio; subtitles and captions on common releases.", note:"A sterile revenge tragedy with the emotional temperature of an operating room."},
+      {t:"The Lobster", y:2015, d:"Yorgos Lanthimos", lang:"English", c:"Ireland / UK / Greece", imdb:"tt3464902", lb:"the-lobster", rt:"m/the_lobster", dna:"Lanthimos", sev:4, tags:["coerced romance","social absurdism","loneliness"], sub:"English audio; subtitles and captions on common releases.", note:"Romance as bureaucracy, exile as counter-bureaucracy, love as another trap."},
+      {t:"Hereditary", y:2018, d:"Ari Aster", lang:"English", c:"United States", imdb:"tt7784604", lb:"hereditary", rt:"m/hereditary", dna:"Aster", sev:5, tags:["grief","family curse","ritual horror"], sub:"English audio; subtitles and captions on major editions.", note:"A family tragedy that keeps revealing itself as a ritual with paperwork."},
+      {t:"Midsommar", y:2019, d:"Ari Aster", lang:"English / Swedish", c:"United States / Sweden", imdb:"tt8772262", lb:"midsommar", rt:"m/midsommar", dna:"Aster", sev:5, tags:["cult","breakup grief","sunlit horror"], sub:"English and Swedish; subtitled releases are standard.", note:"The breakup movie as folk ceremony, with daylight doing the work of darkness."},
+      {t:"Beau Is Afraid", y:2023, d:"Ari Aster", lang:"English", c:"United States", imdb:"tt13521006", lb:"beau-is-afraid", rt:"m/beau_is_afraid", dna:"Aster", sev:4, tags:["anxiety odyssey","mother wound","surreal punishment"], sub:"English audio; subtitles and captions on standard releases.", note:"A panic attack staged as a three-hour myth of guilt and dependency."},
+      {t:"Eraserhead", y:1977, d:"David Lynch", lang:"English", c:"United States", imdb:"tt0074486", lb:"eraserhead", rt:"m/eraserhead", dna:"Lynch", sev:5, tags:["industrial nightmare","parental terror","body unease"], sub:"English audio; subtitles/captions on major restorations.", note:"Lynch's origin wound: domestic life turned into machinery and wet dread."},
+      {t:"Blue Velvet", y:1986, d:"David Lynch", lang:"English", c:"United States", imdb:"tt0090756", lb:"blue-velvet", rt:"m/blue_velvet", dna:"Lynch", sev:4, tags:["corrupted innocence","suburbia","sexual menace"], sub:"English audio; subtitles and captions on common editions.", note:"The white fence cracks open and something rotten breathes underneath."},
+      {t:"Lost Highway", y:1997, d:"David Lynch", lang:"English", c:"United States / France", imdb:"tt0116922", lb:"lost-highway", rt:"m/lost_highway", dna:"Lynch", sev:4, tags:["identity split","noir nightmare","dread logic"], sub:"English audio; subtitles/captions on restored editions.", note:"A guilt dream with headlights, videotapes, doubles, and no stable exit."},
+      {t:"Mulholland Drive", y:2001, d:"David Lynch", lang:"English / Spanish", c:"United States / France", imdb:"tt0166924", lb:"mulholland-drive", rt:"m/mulholland_dr", dna:"Lynch", sev:4, tags:["dream collapse","Hollywood grief","identity"], sub:"English and Spanish; subtitle tracks on major editions.", note:"A heartbreak puzzle where glamour turns into psychic foreclosure."},
+      {t:"Inland Empire", y:2006, d:"David Lynch", lang:"English / Polish", c:"United States / Poland / France", imdb:"tt0460829", lb:"inland-empire", rt:"m/inland_empire", dna:"Lynch", sev:5, tags:["fractured identity","performance","digital nightmare"], sub:"English and Polish; restored releases include subtitles.", note:"A haunted maze of acting, selves, rooms, rabbits, and dread recursion."},
+      {t:"Come and See", y:1985, d:"Elem Klimov", lang:"Belarusian / Russian / German", c:"Soviet Union", imdb:"tt0091251", lb:"come-and-see", rt:"m/come_and_see", dna:"Aster", sev:5, tags:["war trauma","anti-war","psychic collapse"], sub:"Multilingual audio; English-subtitled restorations are widely available.", note:"One of cinema's most punishing descents into war as spiritual destruction."},
+      {t:"Grave of the Fireflies", y:1988, d:"Isao Takahata", lang:"Japanese", c:"Japan", imdb:"tt0095327", lb:"grave-of-the-fireflies", rt:"m/grave_of_the_fireflies", dna:"Aster", sev:5, tags:["war grief","children","devastation"], sub:"Japanese audio; English-subtitled editions are standard.", note:"Animation with the emotional force of a national mourning ritual."},
+      {t:"Requiem for a Dream", y:2000, d:"Darren Aronofsky", lang:"English", c:"United States", imdb:"tt0180093", lb:"requiem-for-a-dream", rt:"m/requiem_for_a_dream", dna:"Aster", sev:5, tags:["addiction","collapse","body horror"], sub:"English audio; subtitles/captions on common releases.", note:"A machine for converting hope into panic, shame, and bodily ruin."},
+      {t:"Dancer in the Dark", y:2000, d:"Lars von Trier", lang:"English", c:"Denmark / France / Sweden", imdb:"tt0168629", lb:"dancer-in-the-dark", rt:"m/dancer_in_the_dark", dna:"Aster", sev:5, tags:["sacrifice","poverty","melodrama"], sub:"English audio; subtitles/captions on standard releases.", note:"A musical where fantasy is not escape, only a softer room before impact."},
+      {t:"Antichrist", y:2009, d:"Lars von Trier", lang:"English", c:"Denmark / Germany / France", imdb:"tt0870984", lb:"antichrist", rt:"m/1210830-antichrist", dna:"Aster", sev:5, tags:["grief","body horror","marital ruin"], sub:"English audio; subtitles/captions on common editions.", note:"Bereavement, misogyny, nature, and punishment staged as an open wound."},
+      {t:"Melancholia", y:2011, d:"Lars von Trier", lang:"English", c:"Denmark / Sweden / France", imdb:"tt1527186", lb:"melancholia", rt:"m/melancholia-2011", dna:"Aster", sev:4, tags:["depression","apocalypse","family dread"], sub:"English audio; subtitles/captions on common releases.", note:"Depression as the one emotional state already calibrated for the end."},
+      {t:"Possession", y:1981, d:"Andrzej Zulawski", lang:"English / French / German", c:"France / West Germany", imdb:"tt0082933", lb:"possession", rt:"m/possession_1981", dna:"Lynch", sev:5, tags:["marital psychosis","body horror","doubling"], sub:"Multilingual audio; English-subtitled restorations are available.", note:"Divorce cinema made feral, operatic, and physically impossible."},
+      {t:"The Piano Teacher", y:2001, d:"Michael Haneke", lang:"French / German", c:"Austria / France", imdb:"tt0254686", lb:"the-piano-teacher", rt:"m/piano_teacher", dna:"Lanthimos", sev:5, tags:["repression","control","self-harm"], sub:"French and German; English-subtitled editions are common.", note:"Austere sexual misery with Haneke's coldest institutional gaze."},
+      {t:"Caché", y:2005, d:"Michael Haneke", lang:"French", c:"France / Austria", imdb:"tt0387898", lb:"cache", rt:"m/cache", dna:"Lynch", sev:4, tags:["surveillance","guilt","colonial memory"], sub:"French audio; English-subtitled editions are common.", note:"A videotape thriller where the real horror is historical denial."},
+      {t:"Benny's Video", y:1992, d:"Michael Haneke", lang:"German", c:"Austria / Switzerland", imdb:"tt0103793", lb:"bennys-video", rt:"m/bennys_video", dna:"Lanthimos", sev:4, tags:["media violence","alienation","family complicity"], sub:"German audio; English-subtitled editions are available.", note:"Adolescence, screens, and bourgeois containment arranged as an autopsy."},
+      {t:"Martyrs", y:2008, d:"Pascal Laugier", lang:"French", c:"France / Canada", imdb:"tt1029234", lb:"martyrs", rt:"m/martyrs", dna:"Aster", sev:5, tags:["extreme horror","trauma","transcendence"], sub:"French audio; English-subtitled releases are widely available.", note:"Not just brutal: metaphysical cruelty organized into a doctrine."},
+      {t:"Irreversible", y:2002, d:"Gaspar Noe", lang:"French", c:"France", imdb:"tt0290673", lb:"irreversible", rt:"m/irreversible", dna:"Aster", sev:5, tags:["sexual violence","revenge","time fracture"], sub:"French audio; English-subtitled releases are widely available.", note:"A reverse-chronology assault on causality, tenderness, and the body."},
+      {t:"Climax", y:2018, d:"Gaspar Noe", lang:"French", c:"France", imdb:"tt8359848", lb:"climax-2018", rt:"m/climax", dna:"Lynch", sev:4, tags:["collective breakdown","dance","bad trip"], sub:"French audio; English-subtitled releases are common.", note:"A dance film that mutates into social panic under red emergency light."},
+      {t:"Funny Games", y:1997, d:"Michael Haneke", lang:"German / French / Italian", c:"Austria", imdb:"tt0119167", lb:"funny-games", rt:"m/funny_games", dna:"Lanthimos", sev:5, tags:["home invasion","audience complicity","sadism"], sub:"Multilingual audio; English-subtitled editions are standard.", note:"A trap designed for both the family onscreen and the viewer watching."},
+      {t:"Salò, or the 120 Days of Sodom", y:1975, d:"Pier Paolo Pasolini", lang:"Italian", c:"Italy / France", imdb:"tt0073650", lb:"salo-or-the-120-days-of-sodom", rt:"m/salo_o_le_120_giornate_di_sodoma", dna:"Lanthimos", sev:5, tags:["fascism","degradation","extreme cinema"], sub:"Italian audio; English-subtitled restorations are available.", note:"Power as total appetite, staged with unbearable procedural calm."},
+      {t:"The Hunt", y:2012, d:"Thomas Vinterberg", lang:"Danish", c:"Denmark", imdb:"tt2106476", lb:"the-hunt-2012", rt:"m/the_hunt_2013", dna:"Lanthimos", sev:4, tags:["social panic","false accusation","ostracism"], sub:"Danish audio; English-subtitled releases are common.", note:"Community morality curdles into violence with terrifying efficiency."},
+      {t:"Incendies", y:2010, d:"Denis Villeneuve", lang:"French / Arabic", c:"Canada", imdb:"tt1255953", lb:"incendies", rt:"m/incendies", dna:"Aster", sev:5, tags:["family secret","war trauma","revelation"], sub:"French and Arabic; English-subtitled editions are common.", note:"A family mystery that ends like a trapdoor opening under history."},
+      {t:"Amour", y:2012, d:"Michael Haneke", lang:"French", c:"Austria / France / Germany", imdb:"tt1602620", lb:"amour", rt:"m/amour_2013", dna:"Aster", sev:4, tags:["aging","caregiving","mortality"], sub:"French audio; English-subtitled editions are common.", note:"Love stripped of sentiment until only duty, fear, and tenderness remain."},
+      {t:"Threads", y:1984, d:"Mick Jackson", lang:"English", c:"United Kingdom / Australia", imdb:"tt0090163", lb:"threads", rt:"m/threads", dna:"Aster", sev:5, tags:["nuclear war","social collapse","docudrama"], sub:"English audio; subtitles/captions on restored editions.", note:"A procedural vision of civilization ending one practical system at a time."},
+      {t:"Lilya 4-ever", y:2002, d:"Lukas Moodysson", lang:"Russian / Swedish", c:"Sweden / Denmark", imdb:"tt0300141", lb:"lilya-4-ever", rt:"m/lilya_4ever", dna:"Aster", sev:5, tags:["trafficking","abandonment","despair"], sub:"Russian and Swedish; English-subtitled editions are common.", note:"A brutally humane film about exploitation, loneliness, and vanishing options."},
+      {t:"The Act of Killing", y:2012, d:"Joshua Oppenheimer", lang:"Indonesian / English", c:"Denmark / Norway / UK", imdb:"tt2375605", lb:"the-act-of-killing", rt:"m/the_act_of_killing", dna:"Lynch", sev:5, tags:["documentary","genocide","performance"], sub:"Indonesian and English; English-subtitled editions are standard.", note:"Perpetrators restage atrocity until performance becomes confession."},
+      {t:"Dear Zachary", y:2008, d:"Kurt Kuenne", lang:"English", c:"United States", imdb:"tt1152758", lb:"dear-zachary-a-letter-to-a-son-about-his-father", rt:"m/dear_zachary_a_letter_to_a_son_about_his_father", dna:"Aster", sev:5, tags:["documentary","grief","true crime"], sub:"English audio; captions/subtitles on common releases.", note:"A memorial film that turns into a grief grenade."},
+      {t:"Son of Saul", y:2015, d:"László Nemes", lang:"Hungarian / Yiddish / German", c:"Hungary", imdb:"tt3808342", lb:"son-of-saul", rt:"m/son_of_saul", dna:"Aster", sev:5, tags:["Holocaust","claustrophobia","ritual"], sub:"Multilingual audio; English-subtitled releases are standard.", note:"Horror narrowed to a face, a task, and the impossible need for burial."},
+      {t:"Oldboy", y:2003, d:"Park Chan-wook", lang:"Korean", c:"South Korea", imdb:"tt0364569", lb:"oldboy", rt:"m/oldboy", dna:"Lanthimos", sev:4, tags:["revenge","incest taboo","confinement"], sub:"Korean audio; English-subtitled editions are common.", note:"A revenge puzzle that saves its deepest violence for revelation."},
+      {t:"The Wailing", y:2016, d:"Na Hong-jin", lang:"Korean / Japanese", c:"South Korea", imdb:"tt5215952", lb:"the-wailing", rt:"m/the_wailing", dna:"Aster", sev:5, tags:["possession","village panic","spiritual dread"], sub:"Korean and Japanese; English-subtitled editions are common.", note:"A rural nightmare where belief itself becomes the trap."},
+      {t:"Audition", y:1999, d:"Takashi Miike", lang:"Japanese", c:"Japan", imdb:"tt0235198", lb:"audition", rt:"m/audition_1999", dna:"Lynch", sev:5, tags:["romantic dread","body horror","gender violence"], sub:"Japanese audio; English-subtitled editions are common.", note:"A lonely romance slowly remembers it is a nightmare."},
+      {t:"I Saw the Devil", y:2010, d:"Kim Jee-woon", lang:"Korean", c:"South Korea", imdb:"tt1588170", lb:"i-saw-the-devil", rt:"m/akmareul_boattda", dna:"Lanthimos", sev:5, tags:["revenge","serial killer","moral corrosion"], sub:"Korean audio; English-subtitled editions are common.", note:"Revenge continues past justice until everyone involved is contaminated."},
+      {t:"Cure", y:1997, d:"Kiyoshi Kurosawa", lang:"Japanese", c:"Japan", imdb:"tt0123948", lb:"cure", rt:"m/cure_1997", dna:"Lynch", sev:5, tags:["hypnosis","procedural dread","identity vacancy"], sub:"Japanese audio; English-subtitled restorations are available.", note:"A detective story where evil behaves like suggestion, fog, and fatigue."},
+      {t:"Perfect Blue", y:1997, d:"Satoshi Kon", lang:"Japanese", c:"Japan", imdb:"tt0156887", lb:"perfect-blue", rt:"m/perfect_blue", dna:"Lynch", sev:5, tags:["identity collapse","stalking","performance"], sub:"Japanese audio; English-subtitled editions are common.", note:"Pop celebrity, dissociation, and violence cut together with terrifying elegance."},
+      {t:"An Elephant Sitting Still", y:2018, d:"Hu Bo", lang:"Mandarin", c:"China", imdb:"tt8020896", lb:"an-elephant-sitting-still", rt:"m/an_elephant_sitting_still", dna:"Aster", sev:5, tags:["despair","youth","four-hour ruin"], sub:"Mandarin audio; English-subtitled editions are available.", note:"A long gray pilgrimage through humiliation, debt, violence, and exhaustion."},
+      {t:"4 Months, 3 Weeks and 2 Days", y:2007, d:"Cristian Mungiu", lang:"Romanian", c:"Romania", imdb:"tt1032846", lb:"4-months-3-weeks-and-2-days", rt:"m/4_months_3_weeks_and_2_days", dna:"Lanthimos", sev:5, tags:["abortion","state control","moral pressure"], sub:"Romanian audio; English-subtitled editions are common.", note:"Real-time dread under bureaucracy, poverty, and gendered danger."},
+      {t:"Visaranai", y:2015, d:"Vetrimaaran", lang:"Tamil", c:"India", imdb:"tt4991384", lb:"visaranai", rt:"m/visaranai", dna:"Lanthimos", sev:5, tags:["police violence","state brutality","survival"], sub:"Tamil audio; English-subtitled editions are available.", note:"A crushing procedural about institutions built to grind the powerless."},
+      {t:"Ugly", y:2013, d:"Anurag Kashyap", lang:"Hindi", c:"India", imdb:"tt2882328", lb:"ugly-2013", rt:"m/ugly_2014", dna:"Lynch", sev:4, tags:["kidnapping","family rot","noir"], sub:"Hindi audio; English-subtitled releases are common.", note:"A missing-child thriller where every adult failure makes the air worse."},
+      {t:"Tumbbad", y:2018, d:"Rahi Anil Barve", lang:"Hindi / Marathi", c:"India", imdb:"tt8239946", lb:"tumbbad", rt:"m/tumbbad", dna:"Aster", sev:4, tags:["folk horror","greed","family curse"], sub:"Hindi and Marathi; English-subtitled releases are common.", note:"Mythic greed, ancestral rot, and monsoon-soaked punishment."},
+      {t:"Capernaum", y:2018, d:"Nadine Labaki", lang:"Arabic / Amharic", c:"Lebanon", imdb:"tt8267604", lb:"capernaum", rt:"m/capernaum", dna:"Aster", sev:4, tags:["poverty","childhood","social despair"], sub:"Arabic and Amharic; English-subtitled editions are common.", note:"A child's lawsuit against existence, filmed with furious compassion."},
+      {t:"Biutiful", y:2010, d:"Alejandro G. Inarritu", lang:"Spanish", c:"Mexico / Spain", imdb:"tt1164999", lb:"biutiful", rt:"m/biutiful", dna:"Aster", sev:4, tags:["terminal illness","poverty","fatherhood"], sub:"Spanish audio; English-subtitled editions are common.", note:"A dying father walks through a city of ghosts, labor, guilt, and love."},
+      {t:"City of God", y:2002, d:"Fernando Meirelles, Katia Lund", lang:"Portuguese", c:"Brazil", imdb:"tt0317248", lb:"city-of-god", rt:"m/city_of_god", dna:"Lanthimos", sev:4, tags:["violence","youth","crime ecosystem"], sub:"Portuguese audio; English-subtitled editions are standard.", note:"A kinetic social nightmare where childhood is absorbed by machinery."},
+      {t:"Pixote", y:1980, d:"Hector Babenco", lang:"Portuguese", c:"Brazil", imdb:"tt0082912", lb:"pixote", rt:"m/pixote", dna:"Aster", sev:5, tags:["street children","state violence","exploitation"], sub:"Portuguese audio; English-subtitled editions are available.", note:"Childhood under institutional cruelty, filmed with devastating neorealist force."},
+      {t:"Leviathan", y:2014, d:"Andrey Zvyagintsev", lang:"Russian", c:"Russia", imdb:"tt2802154", lb:"leviathan-2014", rt:"m/leviathan_2014", dna:"Lanthimos", sev:4, tags:["corruption","state power","spiritual despair"], sub:"Russian audio; English-subtitled editions are common.", note:"A man versus the state, the church, the bottle, and the tide."},
+      {t:"Mother!", y:2017, d:"Darren Aronofsky", lang:"English", c:"United States", imdb:"tt5109784", lb:"mother-2017", rt:"m/mother_2017", dna:"Aster", sev:4, tags:["home invasion","allegory","panic"], sub:"English audio; subtitles/captions on common releases.", note:"A domestic nightmare escalating into religious, ecological, bodily chaos."},
+      {t:"Under the Skin", y:2013, d:"Jonathan Glazer", lang:"English", c:"United Kingdom", imdb:"tt1441395", lb:"under-the-skin-2013", rt:"m/under_the_skin_2013", dna:"Lynch", sev:4, tags:["alienation","predation","body dread"], sub:"English audio; subtitles/captions on common releases.", note:"Humanity observed as texture, appetite, danger, and loneliness."},
+      {t:"The Vanishing", y:1988, d:"George Sluizer", lang:"Dutch / French", c:"Netherlands / France", imdb:"tt0096163", lb:"the-vanishing", rt:"m/1002030-vanishing", dna:"Lynch", sev:5, tags:["obsession","abduction","existential terror"], sub:"Dutch and French; English-subtitled editions are available.", note:"An obsession thriller with one of cinema's bleakest answers."},
+      {t:"Kill List", y:2011, d:"Ben Wheatley", lang:"English", c:"United Kingdom", imdb:"tt1788391", lb:"kill-list", rt:"m/kill_list_2011", dna:"Aster", sev:4, tags:["folk horror","hitmen","ritual"], sub:"English audio; subtitles/captions on common releases.", note:"Domestic stress and contract killing drift into pagan inevitability."},
+      {t:"The Truman Show", y:1998, d:"Peter Weir", lang:"English", c:"United States", imdb:"tt0120382", lb:"the-truman-show", rt:"m/truman_show", dna:"Sad", sev:3, tags:["existential","loneliness","manufactured reality"], sub:"English audio; subtitles/captions on standard releases.", note:"It is not brutal, but its sadness is existential: a man's whole emotional life has been turned into property."},
+      {t:"Synecdoche, New York", y:2008, d:"Charlie Kaufman", lang:"English", c:"United States", imdb:"tt0383028", lb:"synecdoche-new-york", rt:"m/synecdoche_new_york", dna:"Sad", sev:5, tags:["mortality","identity","depression"], sub:"English audio; subtitles/captions on common releases.", note:"A life collapses into rehearsal, illness, failed love, and the terror that no art can finally contain you."},
+      {t:"Eternal Sunshine of the Spotless Mind", y:2004, d:"Michel Gondry", lang:"English", c:"United States", imdb:"tt0338013", lb:"eternal-sunshine-of-the-spotless-mind", rt:"m/eternal_sunshine_of_the_spotless_mind", dna:"Sad", sev:3, tags:["memory","breakup","melancholy"], sub:"English audio; subtitles/captions on standard releases.", note:"The sadness comes from wanting pain erased, then realizing pain is also the map of having loved."},
+      {t:"Manchester by the Sea", y:2016, d:"Kenneth Lonergan", lang:"English", c:"United States", imdb:"tt4034228", lb:"manchester-by-the-sea", rt:"m/manchester_by_the_sea", dna:"Sad", sev:5, tags:["grief","guilt","family"], sub:"English audio; subtitles/captions on common releases.", note:"A devastating film about damage that cannot be fixed, only carried with small and imperfect grace."},
+      {t:"Aftersun", y:2022, d:"Charlotte Wells", lang:"English", c:"United Kingdom / United States", imdb:"tt19770238", lb:"aftersun", rt:"m/aftersun", dna:"Sad", sev:4, tags:["memory","parenthood","depression"], sub:"English audio; subtitles/captions on common releases.", note:"It hurts because the horror is retrospective: love notices the signs only after time has closed the door."},
+      {t:"Taste of Cherry", y:1997, d:"Abbas Kiarostami", lang:"Persian", c:"Iran", imdb:"tt0120265", lb:"taste-of-cherry", rt:"m/taste_of_cherry", dna:"Sad", sev:4, tags:["suicide","minimalism","existential"], sub:"Persian audio; English-subtitled editions are widely available.", note:"A quiet drive through despair where every conversation becomes a test of whether life can still answer back."},
+      {t:"Nobody Knows", y:2004, d:"Hirokazu Kore-eda", lang:"Japanese", c:"Japan", imdb:"tt0408664", lb:"nobody-knows", rt:"m/nobody_knows", dna:"Sad", sev:5, tags:["abandonment","children","poverty"], sub:"Japanese audio; English-subtitled editions are common.", note:"The film is almost unbearable because it lets neglect arrive softly, practically, and without melodramatic rescue."},
+      {t:"Shoplifters", y:2018, d:"Hirokazu Kore-eda", lang:"Japanese", c:"Japan", imdb:"tt8075192", lb:"shoplifters", rt:"m/shoplifters", dna:"Sad", sev:4, tags:["found family","poverty","loss"], sub:"Japanese audio; English-subtitled editions are common.", note:"A tender family film that becomes painful because love and legality are not the same moral language."},
+      {t:"Ikiru", y:1952, d:"Akira Kurosawa", lang:"Japanese", c:"Japan", imdb:"tt0044741", lb:"ikiru", rt:"m/ikiru", dna:"Sad", sev:4, tags:["mortality","meaning","bureaucracy"], sub:"Japanese audio; English-subtitled restorations are standard.", note:"A dying bureaucrat tries to locate one useful act before disappearing into the machine."},
+      {t:"The Father", y:2020, d:"Florian Zeller", lang:"English", c:"United Kingdom / France", imdb:"tt10272386", lb:"the-father-2020", rt:"m/the_father_2020", dna:"Sad", sev:4, tags:["dementia","family","identity"], sub:"English audio; subtitles/captions on common releases.", note:"It turns dementia into spatial horror, making ordinary rooms betray memory and personhood."},
+      {t:"A Ghost Story", y:2017, d:"David Lowery", lang:"English", c:"United States", imdb:"tt6265828", lb:"a-ghost-story-2017", rt:"m/a_ghost_story", dna:"Sad", sev:4, tags:["grief","time","haunting"], sub:"English audio; subtitles/captions on common releases.", note:"Grief becomes duration itself: a person reduced to witness while time keeps taking everything."},
+      {t:"All of Us Strangers", y:2023, d:"Andrew Haigh", lang:"English", c:"United Kingdom / United States", imdb:"tt21192142", lb:"all-of-us-strangers", rt:"m/all_of_us_strangers", dna:"Sad", sev:4, tags:["loneliness","queer grief","memory"], sub:"English audio; subtitles/captions on standard releases.", note:"A ghost story about adulthood, parents, and the impossible wish to be known by people already gone."},
+      {t:"Leaving Las Vegas", y:1995, d:"Mike Figgis", lang:"English", c:"United States", imdb:"tt0113627", lb:"leaving-las-vegas", rt:"m/leaving_las_vegas", dna:"Sad", sev:5, tags:["addiction","self-destruction","love"], sub:"English audio; subtitles/captions on common releases.", note:"A romance that refuses cure as a fantasy and lets self-destruction remain terrifyingly intimate."},
+      {t:"The Banshees of Inisherin", y:2022, d:"Martin McDonagh", lang:"English", c:"Ireland / United Kingdom / United States", imdb:"tt11813216", lb:"the-banshees-of-inisherin", rt:"m/the_banshees_of_inisherin", dna:"Sad", sev:4, tags:["friendship","loneliness","absurd grief"], sub:"English audio; subtitles/captions on standard releases.", note:"Its sadness is comic until it is not: isolation turns pride into mutilation and a village into purgatory."},
+      {t:"Persona", y:1966, d:"Ingmar Bergman", lang:"Swedish", c:"Sweden", imdb:"tt0060827", lb:"persona", rt:"m/persona", dna:"Lynch", sev:4, tags:["identity","doubling","psychological"], sub:"Swedish audio; English-subtitled restorations are standard.", note:"Essential Lynch-adjacent cinema: faces, silence, role collapse, and identity leaking between two women."},
+      {t:"Hour of the Wolf", y:1968, d:"Ingmar Bergman", lang:"Swedish", c:"Sweden", imdb:"tt0063759", lb:"hour-of-the-wolf", rt:"m/hour_of_the_wolf", dna:"Lynch", sev:4, tags:["nightmare","artist breakdown","isolation"], sub:"Swedish audio; English-subtitled restorations are available.", note:"A chamber nightmare where insomnia turns shame and artistic dread into literal visitors."},
+      {t:"3 Women", y:1977, d:"Robert Altman", lang:"English", c:"United States", imdb:"tt0075612", lb:"3-women", rt:"m/3_women", dna:"Lynch", sev:4, tags:["identity","dream logic","doubling"], sub:"English audio; subtitles/captions on restored editions.", note:"Its drifting personalities and desert unease feel like a direct cousin to Mulholland Drive."},
+      {t:"Picnic at Hanging Rock", y:1975, d:"Peter Weir", lang:"English", c:"Australia", imdb:"tt0073540", lb:"picnic-at-hanging-rock", rt:"m/picnic_at_hanging_rock", dna:"Lynch", sev:4, tags:["mystery","absence","dream logic"], sub:"English audio; subtitles/captions on common releases.", note:"A disappearance film where the missing explanation becomes more disturbing than any solution."},
+      {t:"Carnival of Souls", y:1962, d:"Herk Harvey", lang:"English", c:"United States", imdb:"tt0055830", lb:"carnival-of-souls", rt:"m/carnival_of_souls", dna:"Lynch", sev:4, tags:["liminal","haunting","dissociation"], sub:"English audio; subtitles/captions on restored editions.", note:"A foundational liminal nightmare: empty streets, organ music, and a woman slipping out of reality."},
+      {t:"Seconds", y:1966, d:"John Frankenheimer", lang:"English", c:"United States", imdb:"tt0060955", lb:"seconds", rt:"m/seconds", dna:"Lynch", sev:4, tags:["identity","paranoia","body change"], sub:"English audio; subtitles/captions on restored editions.", note:"A corporate rebirth fantasy that becomes an identity horror film about wanting another life."},
+      {t:"Repulsion", y:1965, d:"Roman Polanski", lang:"English", c:"United Kingdom", imdb:"tt0059646", lb:"repulsion", rt:"m/repulsion", dna:"Lynch", sev:5, tags:["psychosis","apartment horror","sexual dread"], sub:"English audio; subtitles/captions on common releases.", note:"A domestic space becomes a mind breaking apart; the walls feel infected by fear."},
+      {t:"The Tenant", y:1976, d:"Roman Polanski", lang:"French / English", c:"France", imdb:"tt0074811", lb:"the-tenant", rt:"m/tenant", dna:"Lynch", sev:4, tags:["paranoia","identity","apartment horror"], sub:"French and English; English-subtitled editions are available.", note:"A paranoid identity spiral where the building itself seems to assign a doomed role."},
+      {t:"Don't Look Now", y:1973, d:"Nicolas Roeg", lang:"English / Italian", c:"United Kingdom / Italy", imdb:"tt0069995", lb:"dont-look-now", rt:"m/dont_look_now", dna:"Lynch", sev:4, tags:["grief","premonition","haunting"], sub:"English and Italian; subtitles/captions on common releases.", note:"Grief turns Venice into a psychic trap of red figures, omens, and broken chronology."},
+      {t:"Jacob's Ladder", y:1990, d:"Adrian Lyne", lang:"English", c:"United States", imdb:"tt0099871", lb:"jacobs-ladder", rt:"m/jacobs_ladder", dna:"Lynch", sev:4, tags:["trauma","hallucination","war"], sub:"English audio; subtitles/captions on common releases.", note:"A trauma hallucination film where the afterlife, memory, and conspiracy keep wearing each other's faces."},
+      {t:"Donnie Darko", y:2001, d:"Richard Kelly", lang:"English", c:"United States", imdb:"tt0246578", lb:"donnie-darko", rt:"m/donnie_darko", dna:"Lynch", sev:3, tags:["suburbia","time loop","teen alienation"], sub:"English audio; subtitles/captions on common releases.", note:"A teen depression film disguised as cosmic puzzle-box suburbia."},
+      {t:"Enemy", y:2013, d:"Denis Villeneuve", lang:"English", c:"Canada / Spain", imdb:"tt2316411", lb:"enemy", rt:"m/enemy_2013", dna:"Lynch", sev:4, tags:["doubling","identity","surreal dread"], sub:"English audio; subtitles/captions on common releases.", note:"A double film that refuses psychological comfort and ends on pure symbolic panic."},
+      {t:"Burning", y:2018, d:"Lee Chang-dong", lang:"Korean", c:"South Korea", imdb:"tt7282468", lb:"burning-2018", rt:"m/burning_2018", dna:"Lynch", sev:4, tags:["class dread","ambiguity","obsession"], sub:"Korean audio; English-subtitled editions are common.", note:"A slow-burn mystery where class envy and romantic humiliation curdle into metaphysical suspicion."},
+      {t:"The Double", y:2013, d:"Richard Ayoade", lang:"English", c:"United Kingdom", imdb:"tt1825157", lb:"the-double-2013", rt:"m/the_double_2013", dna:"Lynch", sev:3, tags:["doubling","bureaucracy","alienation"], sub:"English audio; subtitles/captions on common releases.", note:"A sad, cramped identity nightmare about being replaced by a more socially acceptable version of yourself."},
+      {t:"Borgman", y:2013, d:"Alex van Warmerdam", lang:"Dutch", c:"Netherlands / Belgium / Denmark", imdb:"tt1954315", lb:"borgman", rt:"m/borgman", dna:"Lynch", sev:4, tags:["home invasion","surreal","bourgeois dread"], sub:"Dutch audio; English-subtitled editions are available.", note:"A deadpan invasion of bourgeois life that feels like a Lanthimos-Lynch overlap."},
+      {t:"The Lighthouse", y:2019, d:"Robert Eggers", lang:"English", c:"United States / Canada", imdb:"tt7984734", lb:"the-lighthouse-2019", rt:"m/the_lighthouse_2019", dna:"Lynch", sev:4, tags:["isolation","madness","myth"], sub:"English audio; subtitles/captions on common releases.", note:"A two-man psychological pressure cooker where masculinity, myth, and madness rot in saltwater."},
+      {t:"Saint Maud", y:2019, d:"Rose Glass", lang:"English", c:"United Kingdom", imdb:"tt7557108", lb:"saint-maud", rt:"m/saint_maud", dna:"Aster", sev:4, tags:["religious mania","loneliness","body dread"], sub:"English audio; subtitles/captions on common releases.", note:"A lonely religious delusion film that understands ecstasy and self-destruction as neighbors."},
+      {t:"Pulse", y:2001, d:"Kiyoshi Kurosawa", lang:"Japanese", c:"Japan", imdb:"tt0286751", lb:"pulse", rt:"m/pulse_2001", dna:"Lynch", sev:4, tags:["internet dread","loneliness","ghosts"], sub:"Japanese audio; English-subtitled editions are available.", note:"One of the saddest horror films: ghosts are less frightening than the loneliness that lets them in."},
+      {t:"Lake Mungo", y:2008, d:"Joel Anderson", lang:"English", c:"Australia", imdb:"tt0816556", lb:"lake-mungo", rt:"m/lake_mungo", dna:"Lynch", sev:4, tags:["grief","mockumentary","haunting"], sub:"English audio; subtitles/captions on common releases.", note:"A grief documentary disguised as a ghost story, with one image that retroactively wounds the whole film."},
+      {t:"The Reflecting Skin", y:1990, d:"Philip Ridley", lang:"English", c:"United Kingdom / Canada", imdb:"tt0100469", lb:"the-reflecting-skin", rt:"m/the_reflecting_skin", dna:"Lynch", sev:5, tags:["childhood dread","rural nightmare","trauma"], sub:"English audio; subtitles/captions on restored editions.", note:"Pastoral Americana turned poisonous: childhood imagination trying to process adult horror."},
+      {t:"Safe", y:1995, d:"Todd Haynes", lang:"English", c:"United States / United Kingdom", imdb:"tt0114323", lb:"safe", rt:"m/safe", dna:"Lynch", sev:4, tags:["illness","alienation","environmental dread"], sub:"English audio; subtitles/captions on restored editions.", note:"A quiet suburban nightmare where the body starts rejecting the modern world."},
+      {t:"Skinamarink", y:2022, d:"Kyle Edward Ball", lang:"English", c:"Canada", imdb:"tt21307994", lb:"skinamarink", rt:"m/skinamarink", dna:"Lynch", sev:4, tags:["childhood dread","liminal","experimental"], sub:"English audio; subtitles/captions on common releases.", note:"A childhood nightmare reduced to darkness, carpet, cartoons, and the terror of being unable to find a parent."},
+      {t:"We're All Going to the World's Fair", y:2021, d:"Jane Schoenbrun", lang:"English", c:"United States", imdb:"tt13648224", lb:"were-all-going-to-the-worlds-fair", rt:"m/were_all_going_to_the_worlds_fair", dna:"Lynch", sev:3, tags:["internet loneliness","identity","dissociation"], sub:"English audio; subtitles/captions on common releases.", note:"A small, sad internet-horror film about performing yourself until the performance starts eating the self."},
+      {t:"The House That Jack Built", y:2018, d:"Lars von Trier", lang:"English", c:"Denmark / France / Germany", imdb:"tt4003440", lb:"the-house-that-jack-built", rt:"m/the_house_that_jack_built", dna:"Disturbing", sev:5, tags:["serial killer","nihilism","art"], sub:"English audio; subtitles/captions on common releases.", note:"A deliberately vile self-portrait of cruelty, ego, and aesthetic justification."},
+      {t:"Angst", y:1983, d:"Gerald Kargl", lang:"German", c:"Austria", imdb:"tt0165623", lb:"angst", rt:"m/angst", dna:"Disturbing", sev:5, tags:["serial killer","subjective horror","violence"], sub:"German audio; English-subtitled editions are available.", note:"Disturbing because it traps you inside predatory momentum with almost no moral distance."},
+      {t:"Henry: Portrait of a Serial Killer", y:1986, d:"John McNaughton", lang:"English", c:"United States", imdb:"tt0099763", lb:"henry-portrait-of-a-serial-killer", rt:"m/henry-portrait-of-a-serial-killer", dna:"Disturbing", sev:5, tags:["serial killer","nihilism","realism"], sub:"English audio; subtitles/captions on common releases.", note:"Its horror is blunt and unromantic: evil as habit, proximity, and ordinary rooms."},
+      {t:"The Golden Glove", y:2019, d:"Fatih Akin", lang:"German", c:"Germany / France", imdb:"tt7670212", lb:"the-golden-glove", rt:"m/the_golden_glove", dna:"Disturbing", sev:5, tags:["serial killer","squalor","misery"], sub:"German audio; English-subtitled editions are available.", note:"A filthy, punishing portrait of loneliness, misogyny, addiction, and decay."},
+      {t:"Snowtown", y:2011, d:"Justin Kurzel", lang:"English", c:"Australia", imdb:"tt1680114", lb:"snowtown", rt:"m/the_snowtown_murders", dna:"Disturbing", sev:5, tags:["true crime","grooming","violence"], sub:"English audio; subtitles/captions on common releases.", note:"More psychologically upsetting than sensational: a study of how violence recruits the vulnerable."},
+      {t:"Speak No Evil", y:2022, d:"Christian Tafdrup", lang:"Danish / Dutch / English", c:"Denmark / Netherlands", imdb:"tt14253846", lb:"speak-no-evil-2022", rt:"m/speak_no_evil_2022", dna:"Disturbing", sev:5, tags:["social pressure","humiliation","nihilism"], sub:"Multilingual audio; English-subtitled editions are common.", note:"A social-discomfort nightmare that keeps asking how much politeness can cost."},
+      {t:"The Skin I Live In", y:2011, d:"Pedro Almodovar", lang:"Spanish", c:"Spain", imdb:"tt1189073", lb:"the-skin-i-live-in", rt:"m/the_skin_i_live_in", dna:"Disturbing", sev:5, tags:["identity","body horror","revenge"], sub:"Spanish audio; English-subtitled editions are common.", note:"A glossy melodrama that hides a profoundly upsetting body-and-identity violation."},
+      {t:"Dogville", y:2003, d:"Lars von Trier", lang:"English", c:"Denmark / Sweden / France", imdb:"tt0276919", lb:"dogville", rt:"m/dogville", dna:"Lanthimos", sev:5, tags:["community cruelty","exploitation","parable"], sub:"English audio; subtitles/captions on common releases.", note:"A bare-stage moral experiment in how quickly a town can convert kindness into ownership."},
+      {t:"Breaking the Waves", y:1996, d:"Lars von Trier", lang:"English", c:"Denmark", imdb:"tt0115751", lb:"breaking-the-waves", rt:"m/breaking_the_waves", dna:"Sad", sev:5, tags:["sacrifice","faith","sexual coercion"], sub:"English audio; subtitles/captions on common releases.", note:"A spiritually devastating film about innocence, devotion, and a community that sanctifies suffering."},
+      {t:"The Seventh Continent", y:1989, d:"Michael Haneke", lang:"German", c:"Austria", imdb:"tt0098327", lb:"the-seventh-continent", rt:"m/seventh_continent", dna:"Disturbing", sev:5, tags:["alienation","family annihilation","routine"], sub:"German audio; English-subtitled editions are available.", note:"Haneke makes ordinary consumer routine feel like a slow march toward obliteration."},
+      {t:"The Celebration", y:1998, d:"Thomas Vinterberg", lang:"Danish", c:"Denmark", imdb:"tt0154420", lb:"the-celebration", rt:"m/celebration", dna:"Lanthimos", sev:4, tags:["family secret","abuse","social collapse"], sub:"Danish audio; English-subtitled editions are common.", note:"A family gathering detonates into truth, denial, and ritualized social cruelty."},
+      {t:"A Separation", y:2011, d:"Asghar Farhadi", lang:"Persian", c:"Iran", imdb:"tt1832382", lb:"a-separation", rt:"m/a_separation_2011", dna:"Sad", sev:4, tags:["family","class","moral pressure"], sub:"Persian audio; English-subtitled editions are common.", note:"A sad moral thriller where nobody is a villain, but every pressure makes someone less free."},
+      {t:"The Turin Horse", y:2011, d:"Bela Tarr, Agnes Hranitzky", lang:"Hungarian", c:"Hungary", imdb:"tt1316540", lb:"the-turin-horse", rt:"m/the_turin_horse_2012", dna:"Sad", sev:5, tags:["apocalypse","minimalism","despair"], sub:"Hungarian audio; English-subtitled editions are available.", note:"Existence reduced to wind, potatoes, labor, and the feeling that creation itself is winding down."},
+      {t:"Satantango", y:1994, d:"Bela Tarr", lang:"Hungarian", c:"Hungary", imdb:"tt0111341", lb:"satantango", rt:"m/satantango", dna:"Sad", sev:5, tags:["despair","poverty","time"], sub:"Hungarian audio; English-subtitled restorations are available.", note:"A monumental slow cinema swamp of poverty, false hope, and spiritual exhaustion."}
+    ];
+
+    const filters = ["All", "Lanthimos", "Aster", "Lynchian", "Psychological", "Sad", "Disturbing", "Non-English"];
+    const state = { filter: "All", q: "" };
+    const grid = document.querySelector("#grid");
+    const chips = document.querySelector("#chips");
+    const search = document.querySelector("#search");
+    const resultCount = document.querySelector("#resultCount");
+    const empty = document.querySelector("#empty");
+
+    function imdbUrl(id) { return `https://www.imdb.com/title/${id}/`; }
+    function lbUrl(slug) { return `https://letterboxd.com/film/${slug}/`; }
+    function rtUrl(slug) { return `https://www.rottentomatoes.com/${slug}`; }
+    function trailerUrl(f) { return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${f.t} ${f.y} official trailer`)}`; }
+
+    function matchesFilter(f) {
+      if (state.filter === "All") return true;
+      if (state.filter === "Non-English") return !f.lang.startsWith("English");
+      if (state.filter === "Lynchian") return f.dna === "Lynch";
+      if (state.filter === "Psychological") return f.tags.some(tag => ["identity","doubling","psychosis","paranoia","dissociation","depression","anxiety odyssey","alienation","memory","trauma","hypnosis"].includes(tag));
+      if (state.filter === "Sad") return f.dna === "Sad" || f.tags.some(tag => ["grief","despair","mortality","loneliness","depression","poverty","abandonment"].includes(tag));
+      if (state.filter === "Disturbing") return f.dna === "Disturbing" || f.sev === 5;
+      return f.dna === state.filter || f.d.includes(state.filter);
+    }
+
+    function matchesSearch(f) {
+      const hay = [f.t, f.d, f.lang, f.c, f.dna, f.note, f.tags.join(" ")].join(" ").toLowerCase();
+      return hay.includes(state.q.trim().toLowerCase());
+    }
+
+    function card(f) {
+      const stars = "█".repeat(f.sev) + "░".repeat(5 - f.sev);
+      return `<article class="card" data-dna="${f.dna}">
+        <div>
+          <div class="meta-line"><span>${f.y} · ${f.lang}</span><span title="Disturbance intensity">${stars}</span></div>
+          <h3>${f.t}</h3>
+          <p>${f.d} · ${f.c}</p>
+          <p><strong>Why it is here:</strong> ${f.note}</p>
+        </div>
+        <div>
+          <div class="subtitles"><strong>Subtitles:</strong> ${f.sub}</div>
+          <div class="links">
+            <a href="${trailerUrl(f)}" target="_blank" rel="noreferrer">Trailer</a>
+            <a href="${imdbUrl(f.imdb)}" target="_blank" rel="noreferrer">IMDb</a>
+            <a href="${lbUrl(f.lb)}" target="_blank" rel="noreferrer">Letterboxd</a>
+            <a href="${rtUrl(f.rt)}" target="_blank" rel="noreferrer">RT</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function render() {
+      const visible = films.filter(f => matchesFilter(f) && matchesSearch(f));
+      grid.innerHTML = visible.map(card).join("");
+      resultCount.textContent = `${visible.length} film${visible.length === 1 ? "" : "s"} shown.`;
+      empty.style.display = visible.length ? "none" : "block";
+    }
+
+    filters.forEach(name => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = name;
+      btn.className = name === state.filter ? "active" : "";
+      btn.addEventListener("click", () => {
+        state.filter = name;
+        [...chips.children].forEach(child => child.classList.toggle("active", child.textContent === name));
+        render();
+      });
+      chips.appendChild(btn);
+    });
+
+    search.addEventListener("input", event => {
+      state.q = event.target.value;
+      render();
+    });
+
+    document.querySelector("#filmCount").textContent = films.length;
+    document.querySelector("#languageCount").textContent = new Set(films.flatMap(f => f.lang.split("/").map(x => x.trim().split(" ")[0]))).size;
+    render();
+  </script>
+</body>
+</html>
